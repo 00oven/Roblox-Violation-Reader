@@ -1,0 +1,11 @@
+.vs/
+**/Debug/
+**/Release/
+**/x64/
+**/x86/
+*.user
+*.suo
+*.rsuser
+*.VC.db
+*.VC.opendb
+*.binlog
