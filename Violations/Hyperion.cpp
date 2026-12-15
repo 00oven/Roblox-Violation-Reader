@@ -23,7 +23,7 @@ namespace Hyperion {
             auto byte = table[Offsets::Hyperion::Slots
                 + index * Offsets::Hyperion::SlotSize + i];
             byte = static_cast<std::uint8_t>(~byte);
-            byte = static_cast<std::uint8_t>((byte >> 2) | (byte << 6));
+            byte = static_cast<std::uint8_t>((byte >> 6) | (byte << 2));
             value |= static_cast<std::uint32_t>(byte) << (i * 8);
         }
         return {Status::Ok, value, index};
