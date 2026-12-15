@@ -2,7 +2,7 @@
 
 Research tool for reading Hyperion and Luau violation values from a running Roblox process.
 
-Updated for `version-70bb79661b974de9`. Offsets are in `Violations/Offsets.h`. I won't keep this updated forever.
+Updated for `version-219ebb0408944973`. Offsets are in `Violations/Offsets.h`. I won't keep this updated forever.
 
 Discord: `@oven.__`
 
