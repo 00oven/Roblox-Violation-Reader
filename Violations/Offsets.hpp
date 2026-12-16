@@ -18,6 +18,5 @@ namespace Offsets {
         constexpr std::uintptr_t ActorState = 0x758;
         constexpr std::uintptr_t LuaGlobal = 0x20;
         constexpr std::uintptr_t RegistryFree = 0x630;
-        constexpr std::uintptr_t ScriptContextVtable = 0x7566198;
     }
 }

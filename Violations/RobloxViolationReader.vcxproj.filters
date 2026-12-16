@@ -20,18 +20,24 @@
     <ClCompile Include="Luau.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="ScriptContext.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Process\Process.hpp">
+    <ClInclude Include="Process.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Offsets.h">
+    <ClInclude Include="Offsets.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Hyperion.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Luau.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptContext.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

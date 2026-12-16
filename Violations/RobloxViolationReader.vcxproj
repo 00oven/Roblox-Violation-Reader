@@ -78,12 +78,14 @@
     <ClCompile Include="Violations.cpp" />
     <ClCompile Include="Hyperion.cpp" />
     <ClCompile Include="Luau.cpp" />
+    <ClCompile Include="ScriptContext.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Offsets.h" />
+    <ClInclude Include="Offsets.hpp" />
     <ClInclude Include="Hyperion.hpp" />
     <ClInclude Include="Luau.hpp" />
-    <ClInclude Include="Process\Process.hpp" />
+    <ClInclude Include="ScriptContext.hpp" />
+    <ClInclude Include="Process.hpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

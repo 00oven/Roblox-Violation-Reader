@@ -1,11 +1,10 @@
 #include <Windows.h>
-#include <cstdint>
 #include <cstdlib>
 #include <iostream>
 
 #include "Hyperion.hpp"
 #include "Luau.hpp"
-#include "Process/Process.hpp"
+#include "Process.hpp"
 
 int main(int argc, char** argv) {
     const DWORD pid = argc > 1
@@ -55,7 +54,8 @@ int main(int argc, char** argv) {
         const auto reading = luau.latest();
         if (reading) {
             std::cout << "0x" << *reading
-                      << (*reading == 0x7 ? " (clean)" : " (detected)");
+                      << (*reading == Luau::CleanValue ? " (clean)"
+                                                       : " (detected)");
         } else {
             std::cout << "unavailable";
         }

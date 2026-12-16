@@ -2,10 +2,14 @@
 
 #include <array>
 
-#include "Offsets.h"
-#include "Process/Process.hpp"
+#include "Offsets.hpp"
+#include "Process.hpp"
 
 namespace Hyperion {
+    namespace {
+        constexpr unsigned RotateLeftBits = 2;
+    }
+
     Result read(HANDLE process, std::uintptr_t moduleBase) {
         std::array<std::uint8_t, Offsets::Hyperion::ReadSize> table{};
         if (!Process::read(process, moduleBase + Offsets::Hyperion::ViolationTable,
@@ -23,7 +27,8 @@ namespace Hyperion {
             auto byte = table[Offsets::Hyperion::Slots
                 + index * Offsets::Hyperion::SlotSize + i];
             byte = static_cast<std::uint8_t>(~byte);
-            byte = static_cast<std::uint8_t>((byte >> 6) | (byte << 2));
+            byte = static_cast<std::uint8_t>(
+                (byte << RotateLeftBits) | (byte >> (8 - RotateLeftBits)));
             value |= static_cast<std::uint32_t>(byte) << (i * 8);
         }
         return {Status::Ok, value, index};
