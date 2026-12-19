@@ -6,10 +6,6 @@
 #include "Process.hpp"
 
 namespace Hyperion {
-    namespace {
-        constexpr unsigned RotateRightBits = 5;
-    }
-
     Result read(HANDLE process, std::uintptr_t moduleBase) {
         std::array<std::uint8_t, Offsets::Hyperion::ReadSize> table{};
         if (!Process::read(process, moduleBase + Offsets::Hyperion::ViolationTable,
@@ -27,8 +23,6 @@ namespace Hyperion {
             auto byte = table[Offsets::Hyperion::Slots
                 + index * Offsets::Hyperion::SlotSize + i];
             byte ^= table[Offsets::Hyperion::XorKey + i];
-            byte = static_cast<std::uint8_t>(
-                (byte >> RotateRightBits) | (byte << (8 - RotateRightBits)));
             value |= static_cast<std::uint32_t>(byte) << (i * 8);
         }
         return {Status::Ok, value, index};
