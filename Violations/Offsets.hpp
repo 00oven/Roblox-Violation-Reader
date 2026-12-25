@@ -5,12 +5,12 @@
 
 namespace Offsets {
     namespace Hyperion {
-        constexpr std::uintptr_t ViolationTable = 0x5EC98;
-        constexpr std::size_t Index = 0x10;
-        constexpr std::size_t Slots = 0x18;
-        constexpr std::size_t SlotCount = 7;
+        constexpr std::uintptr_t ViolationTable = 0x1551E;
+        constexpr std::size_t Index = 0x1;
+        constexpr std::size_t Slots = 0xC;
+        constexpr std::size_t SlotCount = 4;
         constexpr std::size_t SlotSize = 4;
-        constexpr std::size_t XorKey = 0x39;
+        constexpr std::size_t XorKey = 0x1D;
         constexpr std::size_t ReadSize = XorKey + SlotSize;
     }
 
