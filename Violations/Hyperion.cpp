@@ -6,7 +6,7 @@
 #include "Process.hpp"
 
 namespace {
-    constexpr unsigned RotateRightBits = 1;
+    constexpr unsigned RotateRightBits = 6;
 }
 
 namespace Hyperion {
@@ -26,9 +26,9 @@ namespace Hyperion {
         for (std::size_t i = 0; i < Offsets::Hyperion::SlotSize; ++i) {
             auto byte = table[Offsets::Hyperion::Slots
                 + index * Offsets::Hyperion::SlotSize + i];
+            byte = static_cast<std::uint8_t>(~byte);
             byte = static_cast<std::uint8_t>(
                 (byte >> RotateRightBits) | (byte << (8 - RotateRightBits)));
-            byte ^= table[Offsets::Hyperion::XorKey + i];
             value |= static_cast<std::uint32_t>(byte) << (i * 8);
         }
         return {Status::Ok, value, index};
